@@ -2210,6 +2210,33 @@ html,body{overflow-x:clip}
     .hero-copy,.hero-media .hero-slide{transition:none}
     .hero-copy.active>*,.hero-media .hero-slide.active img{animation:none !important}
 }
+
+/* Hero polish: sequential copy fade, readable indicators, mobile CTA fit */
+.hero-copy{transition:opacity .38s ease,transform .38s ease,visibility 0s linear .38s}
+.hero-copy.leaving{opacity:0;visibility:visible;transform:translateY(-18px);pointer-events:none;transition:opacity .38s ease,transform .38s ease,visibility 0s linear .38s}
+.hero-copy.active{transition:opacity .55s ease,transform .55s ease,visibility 0s}
+.hero-indicators{gap:10px}
+.hero-indicator{color:#fff;background:rgba(5,10,7,.55);border:1px solid rgba(255,255,255,.38);border-radius:999px;padding:6px 12px;text-shadow:0 1px 6px rgba(0,0,0,.85);box-shadow:0 4px 16px rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero-indicator.active{color:#fff;background:rgba(31,168,74,.88);border-color:rgba(255,255,255,.65)}
+@media(min-width:1021px){
+    .hero-indicators{gap:10px}
+    .hero-indicator{border-right:1px solid rgba(255,255,255,.38);padding:6px 12px;text-align:center}
+    .hero-indicator.active{border-right-color:rgba(255,255,255,.65)}
+}
+@media(max-width:1020px){
+    .hero-copy .hero-buttons{display:flex;flex-wrap:nowrap;gap:10px;width:100%;box-sizing:border-box;padding-right:20px}
+    .hero-copy .hero-buttons .btn{flex:1 1 0;min-width:0;width:auto;padding:0 8px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .hero-copy .hero-buttons .btn span[aria-hidden="true"]{display:none}
+    .hero-indicator{border-bottom:1px solid rgba(255,255,255,.38);padding:6px 12px}
+    .hero-indicator.active{border-bottom-color:rgba(255,255,255,.65)}
+}
+@media(max-width:400px){
+    .hero-copy .hero-buttons{gap:8px;padding-right:16px}
+    .hero-copy .hero-buttons .btn{padding:0 6px;font-size:12.5px;letter-spacing:0}
+}
+@media(prefers-reduced-motion:reduce){
+    .hero-copy.leaving{transition:none}
+}
 </style>
     <style>:root{--primary:#1FA84A;--green:#1FA84A;--dark:#07130C;}</style>
 </head>
@@ -4051,50 +4078,73 @@ html,body{overflow-x:clip}
     if (heroCopies.length > 1) {
         var heroIndex = 0;
         var heroTimer = null;
-        function showHero(index) {
-            heroIndex = (index + heroCopies.length) % heroCopies.length;
-            heroSlides.forEach(function (slide, i) { slide.classList.toggle('active', i === heroIndex); });
+        var heroFadeTimer = null;
+        var HERO_AUTOPLAY_MS = 5000;
+        var HERO_FADE_OUT_MS = 380;
+        function activateHeroCopy(index) {
             heroCopies.forEach(function (copy, i) {
-                var isActive = i === heroIndex;
-                copy.classList.remove('active');
-                if (isActive) {
-                    void copy.offsetWidth;
-                    copy.classList.add('active');
-                    copy.removeAttribute('aria-hidden');
-                } else {
-                    copy.setAttribute('aria-hidden', 'true');
-                }
+                var isActive = i === index;
+                copy.classList.remove('leaving');
+                copy.classList.toggle('active', isActive);
+                if (isActive) { copy.removeAttribute('aria-hidden'); }
+                else { copy.setAttribute('aria-hidden', 'true'); }
                 copy.querySelectorAll('a').forEach(function (link) { link.tabIndex = isActive ? 0 : -1; });
             });
+        }
+        function showHero(index, instant) {
+            var nextIndex = (index + heroCopies.length) % heroCopies.length;
+            if (heroFadeTimer) { window.clearTimeout(heroFadeTimer); heroFadeTimer = null; }
+            var current = heroCopies[heroIndex];
+            heroIndex = nextIndex;
+            heroSlides.forEach(function (slide, i) { slide.classList.toggle('active', i === heroIndex); });
             heroIndicators.forEach(function (dot, i) { dot.classList.toggle('active', i === heroIndex); });
+            if (instant || reduced || !current || current === heroCopies[heroIndex]) {
+                activateHeroCopy(heroIndex);
+                return;
+            }
+            // Sequential transition: outgoing copy fully fades out before incoming fades in.
+            heroCopies.forEach(function (copy) {
+                if (copy !== current) {
+                    copy.classList.remove('active', 'leaving');
+                    copy.setAttribute('aria-hidden', 'true');
+                    copy.querySelectorAll('a').forEach(function (link) { link.tabIndex = -1; });
+                }
+            });
+            current.classList.remove('active');
+            current.classList.add('leaving');
+            current.setAttribute('aria-hidden', 'true');
+            current.querySelectorAll('a').forEach(function (link) { link.tabIndex = -1; });
+            heroFadeTimer = window.setTimeout(function () {
+                heroFadeTimer = null;
+                activateHeroCopy(heroIndex);
+            }, HERO_FADE_OUT_MS);
         }
         function restartHero() {
-            if (heroTimer) window.clearInterval(heroTimer);
-            var heroSection = document.getElementById('hero');
-            var autoplaySeconds = heroSection ? parseInt(heroSection.getAttribute('data-autoplay') || '5', 10) : 5;
-            if (!reduced && autoplaySeconds > 0) heroTimer = window.setInterval(function () { showHero(heroIndex + 1); }, autoplaySeconds * 1000);
+            if (heroTimer) window.clearTimeout(heroTimer);
+            heroTimer = null;
+            if (!reduced) {
+                heroTimer = window.setTimeout(function () {
+                    showHero(heroIndex + 1);
+                    restartHero();
+                }, HERO_AUTOPLAY_MS);
+            }
         }
-        showHero(0);
+        function manualHero(index) {
+            showHero(index);
+            restartHero();
+        }
+        showHero(0, true);
         heroIndicators.forEach(function (dot) {
             dot.addEventListener('click', function () {
-                showHero(parseInt(dot.getAttribute('data-hero-slide') || '0', 10));
-                restartHero();
+                manualHero(parseInt(dot.getAttribute('data-hero-slide') || '0', 10));
             });
         });
         var heroPrev = document.getElementById('heroPrev');
         var heroNext = document.getElementById('heroNext');
-        if (heroPrev) heroPrev.addEventListener('click', function () { showHero(heroIndex - 1); restartHero(); });
-        if (heroNext) heroNext.addEventListener('click', function () { showHero(heroIndex + 1); restartHero(); });
-        var heroEl = document.getElementById('hero');
-        if (heroEl) {
-            heroEl.addEventListener('mouseenter', function () { if (heroTimer) window.clearInterval(heroTimer); });
-            heroEl.addEventListener('mouseleave', restartHero);
-            heroEl.addEventListener('focusin', function () { if (heroTimer) window.clearInterval(heroTimer); });
-            heroEl.addEventListener('focusout', restartHero);
-        }
+        if (heroPrev) heroPrev.addEventListener('click', function () { manualHero(heroIndex - 1); });
+        if (heroNext) heroNext.addEventListener('click', function () { manualHero(heroIndex + 1); });
         restartHero();
     }
-
     // Why panels expand on hover and click.
     var whyPanels = document.querySelectorAll('.why-panel');
     whyPanels.forEach(function (panel) {
