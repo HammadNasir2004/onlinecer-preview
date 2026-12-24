@@ -1441,6 +1441,108 @@ h2{font-size:clamp(30px,3.6vw,44px)}
     .trusted-photo{min-height:260px}
 }
 
+/* Re-comparison fix pass: contrast, voids, density */
+.section{padding:72px 0}
+.section-head{margin-bottom:40px}
+.trusted-band{padding:72px 0}
+.testimonials-section{padding-top:72px;padding-bottom:72px}
+.services-section{padding-bottom:72px}
+.services-section .section-more{margin-top:72px}
+.final-cta{padding:88px 0}
+
+/* Product cards: checklist light on dark, no void, footer pinned */
+.products-grid{gap:22px}
+.product-card{padding:26px}
+.product-card .card-media{margin:-8px -8px 18px}
+.product-card .card-media img{height:150px}
+.product-card h3{font-size:21px;margin-bottom:10px}
+.product-card>p{font-size:14.5px;line-height:1.65;margin-bottom:16px}
+.products-section .product-card ul.check-list.project-features{margin:0 0 6px}
+.products-section .product-card ul.check-list.project-features li{color:#D8D8DE;font-size:14px;line-height:1.55;margin-bottom:9px;gap:10px}
+.products-section .product-card ul.check-list.project-features li svg{color:var(--green-light);flex:0 0 18px;width:18px;height:18px;margin-top:2px}
+.product-card .card-link{margin-top:auto;padding-top:14px}
+
+/* About image fills its column */
+.about-section .split{grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.about-section .about-visual{height:100%;min-height:420px}
+.about-section .about-visual img{display:block;width:100%;height:100%;min-height:420px;object-fit:cover}
+.products-split .about-visual img{min-height:0;height:100%}
+
+/* Technologies: 21 logos, small tiles, faded edges, slower */
+.tech-section{padding-top:64px;padding-bottom:56px}
+.tech-section .marquee{max-width:1240px;margin:0 auto 14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.tech-section .marquee-track{gap:16px;padding-right:16px;animation-duration:78s}
+.tech-chip{width:110px;height:52px;flex:0 0 110px;gap:8px;padding:0 8px;font-size:12.5px;border-radius:10px;white-space:nowrap;overflow:hidden}
+.tech-logo{width:22px;height:22px;flex:0 0 22px}
+.tech-initial{width:22px;height:22px;flex:0 0 22px;font-size:10px}
+
+/* Industries: no clipped pill, brighter inactive */
+.industries-layout{grid-template-columns:340px 340px 1fr;gap:44px}
+.industry-sticky-media img{width:340px;height:300px}
+.industry-label{font-size:25px;line-height:1.3;padding:7px 16px 7px 0;max-width:100%;color:#8E8E96;overflow:visible}
+.industry-label:hover{color:#D8D8DE}
+.industry-label.active{color:#fff;transform:none}
+.industry-label.active:before{margin-right:10px}
+
+/* Hero stats: four equal columns, aligned labels */
+.hero-stats{grid-template-columns:repeat(4,1fr);gap:0;padding:28px 0 96px}
+.hero-stat{padding:0 24px;min-width:0}
+.hero-stat:first-child{padding-left:0}
+.hero-stat strong{font-size:26px;white-space:nowrap;margin-bottom:6px}
+.hero-stat span{white-space:nowrap;font-size:11px;letter-spacing:1.4px}
+
+/* Portfolio: tighter cards, consistent pastel cycle */
+.projects-grid{max-width:1080px}
+.project-card{min-height:420px;padding:34px 38px;margin-bottom:26px;gap:38px}
+.project-card:nth-child(4n+1){background:#D9F2E2;top:92px}
+.project-card:nth-child(4n+2){background:#DCE9F7;top:104px}
+.project-card:nth-child(4n+3){background:#FBE3D3;top:116px}
+.project-card:nth-child(4n+4){background:#E7DEF5;top:128px}
+.project-media{min-height:300px}
+.project-title{font-size:27px;margin-bottom:12px}
+.project-features-title{margin-top:16px}
+.project-tech{margin-bottom:20px}
+.projects-more{margin-top:8px}
+
+/* Footer: compact, balanced, newsletter tight */
+.site-footer{padding-top:64px}
+.footer-grid{gap:34px;padding-bottom:36px}
+.footer-newsletter-row{gap:36px;padding-top:26px;padding-bottom:26px}
+.footer-newsletter-text{max-width:440px}
+.footer-newsletter-text h4{font-size:18px;margin-bottom:6px}
+.footer-newsletter-row .footer-newsletter{flex:0 1 460px}
+.footer-newsletter-row .newsletter-form input[type=email]{height:48px}
+.footer-newsletter-row .newsletter-form .btn{height:48px}
+
+@media(min-width:1021px){
+    /* Mega dropdown full bleed edge to edge, uppercase headings */
+    .mega-menu{left:0;right:0;width:100%;max-width:none;transform:translateY(14px);border-left:none;border-right:none;border-radius:0;padding:0}
+    .nav-dropdown:hover .mega-menu,.nav-dropdown:focus-within .mega-menu{transform:translateY(0)}
+    .mega-menu>.submenu-inner{max-width:1240px;margin:0 auto;padding:32px 24px 24px}
+    .mega-title{text-transform:uppercase;letter-spacing:.6px;font-size:13.5px}
+}
+@media(max-width:1180px){
+    .industries-layout{grid-template-columns:280px 280px 1fr;gap:32px}
+    .industry-sticky-media img{width:280px;height:260px}
+    .industry-label{font-size:22px}
+    .hero-stat strong{font-size:21px}
+}
+@media(max-width:1020px){
+    .section{padding:56px 0}
+    .about-section .split{grid-template-columns:1fr}
+    .about-section .about-visual{min-height:0}
+    .about-section .about-visual img{min-height:0;height:380px}
+    .tech-section{padding-top:52px;padding-bottom:48px}
+    .tech-chip{width:110px;height:52px;flex-basis:110px;font-size:12.5px;padding:0 8px}
+    .industry-label{font-size:21px;padding:16px 4px;color:#C9C9CE}
+    .hero-stats{padding:26px 20px 34px}
+    .hero-stat{padding:18px}
+    .hero-stat strong{font-size:23px}
+    .project-card{min-height:0;padding:24px 22px}
+    .project-media{min-height:220px}
+    .footer-newsletter-row{gap:18px}
+}
+
 </style>
     <style>:root{--primary:#1FA84A;--green:#1FA84A;--dark:#07130C;}</style>
 </head>
@@ -1839,8 +1941,8 @@ h2{font-size:clamp(30px,3.6vw,44px)}
             <div class="about-visual">
                 <img data-img="i0" alt="Onlinecer team at work" onerror="this.style.display='none'">
                 <div class="about-card">
-                    <strong>12+</strong>
-                    <span>Products designed, built and supported</span>
+                    <strong>End-to-End</strong>
+                    <span>Design, build, launch and long term support</span>
                 </div>
             </div>
         </div>
@@ -1932,13 +2034,8 @@ h2{font-size:clamp(30px,3.6vw,44px)}
         <div class="trusted-grid reveal">
             <figure class="trusted-photo">
                 <img data-img="i0" alt="Onlinecer team at work" loading="lazy">
-                <figcaption><strong>12+</strong><span>Products designed, built and supported</span></figcaption>
+                <figcaption><strong>End-to-End</strong><span>Design, build, launch and long term support</span></figcaption>
             </figure>
-                        <div class="trusted-stat">
-                <strong>12+</strong>
-                <span>Products</span>
-                <p>Business systems designed, built and supported for real operational needs across multiple industries.</p>
-            </div>
                         <div class="trusted-stat">
                 <strong>Web + Mobile + AI</strong>
                 <span>One Team</span>
@@ -1954,7 +2051,12 @@ h2{font-size:clamp(30px,3.6vw,44px)}
                 <span>Worldwide Clients</span>
                 <p>Based in Pakistan, working with clients wherever they are, with overlapping hours and clear reporting.</p>
             </div>
-                    </div>
+                        <div class="trusted-stat">
+                <strong>Support</strong>
+                <span>After Launch</span>
+                <p>Training, monitoring and long term care, so your team is never left alone with the system.</p>
+            </div>
+        </div>
                 <ul class="trusted-points reveal">
                         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Client Feedback</strong> - Collected from project teams</span></li>
                         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Delivery Approach</strong> - Agile, transparent, milestone based</span></li>
@@ -2660,57 +2762,7 @@ h2{font-size:clamp(30px,3.6vw,44px)}
     </div>
 </section>
 
-<!-- Contact form -->
-<section class="section contact-section" id="contact">
-    <div class="container split contact-split">
-        <div class="reveal-left">
-            <span class="eyebrow">Contact Us</span>
-            <h2>Tell Us About Your Project</h2>
-            <p class="lead">Tell us about your project, your goals or the challenge slowing your team down. We will help you shape the right solution, with an honest estimate, a clear timeline and a team that stays with you after launch.</p>
-            <div class="cta-points">
-                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5l5 5L20 6.5"/></svg>Web Development</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5l5 5L20 6.5"/></svg>Mobile Apps</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5l5 5L20 6.5"/></svg>AI Solutions</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5l5 5L20 6.5"/></svg>Business Systems</span>            </div>
-            <p class="cta-contact">Wah Cantt, Pakistan<br>
-            <a href="mailto:info@onlinecer.com">info@onlinecer.com</a></p>
-        </div>
-        <div class="cta-form reveal-right">
-                        <form class="contact-form" method="post" action="" onsubmit="return false">
-        <div class="form-row">
-            <div class="form-group">
-                <label for="home-name">Your Name *</label>
-                <input id="home-name" type="text" name="name" required
-                       value="" placeholder="Full name">
-            </div>
-            <div class="form-group">
-                <label for="home-email">Email Address *</label>
-                <input id="home-email" type="email" name="email" required
-                       value="" placeholder="you@company.com">
-            </div>
-        </div>
-        <div class="form-group">
-            <label for="home-service">Service Needed</label>
-            <select id="home-service" name="service">
-                                    <option value="Web Development">Web Development</option>
-                                    <option value="Mobile App Development">Mobile App Development</option>
-                                    <option value="Artificial Intelligence">Artificial Intelligence</option>
-                                    <option value="UI/UX Design">UI/UX Design</option>
-                                    <option value="Custom Software and SaaS">Custom Software and SaaS</option>
-                                    <option value="Digital Marketing and SEO">Digital Marketing and SEO</option>
-                                    <option value="Cloud and DevOps">Cloud and DevOps</option>
-                                    <option value="QA and Support">QA and Support</option>
-                                    <option value="Other">Other</option>
-                            </select>
-        </div>
-        <div class="form-group">
-            <label for="home-message">Project Details *</label>
-            <textarea id="home-message" name="message" rows="5" required
-                      placeholder="Tell us about your project, goals or the problem you want to solve."></textarea>
-        </div>
-        <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit" class="btn btn-primary btn-block">Send Message</button>
-    </form>
-            </div>
-    </div>
-</section>
+
 
 <section class="final-cta" style="background-image:var(--img-i0)">
     <div class="final-cta-overlay"></div>
@@ -2741,7 +2793,6 @@ h2{font-size:clamp(30px,3.6vw,44px)}
             <a href="#products">Solutions</a>
             <a href="#industries">Industries</a>
             <a href="#blog">Blogs</a>
-            <a href="#about">Our Team</a>
             <a href="#top">Search</a>
             <a href="#contact">Request Quote</a>
             <a href="#contact">Contact</a>
@@ -2790,13 +2841,7 @@ h2{font-size:clamp(30px,3.6vw,44px)}
                 </form>
             </div>
     </div>
-        <div class="container footer-badges">
-                <span class="footer-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5l5 5L20 6.5"/></svg>Web Development</span>
-                <span class="footer-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5l5 5L20 6.5"/></svg>Mobile Apps</span>
-                <span class="footer-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5l5 5L20 6.5"/></svg>AI Solutions</span>
-                <span class="footer-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5l5 5L20 6.5"/></svg>Business Systems</span>
-            </div>
-        <div class="footer-bottom">
+    <div class="footer-bottom">
         <div class="container footer-bottom-inner">
             <p>&copy; 2026 Onlinecer Solutions Pvt Ltd. All rights reserved.</p>
                         <nav class="footer-legal" aria-label="Legal">
